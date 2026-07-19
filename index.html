@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Shop Technology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Desarrollo: Iconos Externos -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="frontend/css/styles.css">
+    <link rel="stylesheet" href="frontend/css/login.css">
+    <link rel="stylesheet" href="frontend/css/user-menu.css">
+
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <img src="frontend/assets/logo.png" alt="VirtualshopTechnology Logo" class="logo-icon">
+            </div>
+            <span class="logo-text font-orbitron">VirtualshopTechnology</span>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <div id="authUserContainer">
+                    <button class="open-modal-btn" onclick="openModal()">
+                        <i class="fas fa-user-circle" style="margin-right: 10px;"></i>Iniciar Sesión
+                    </button>
+                </div>
+                <button id="cartBtn" class="cart-button">
+                    <svg class="cart-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="cartCount" class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="nav-header">
+            <div class="nav-container">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                    <span class="menu-icon">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </span>
+                </button>
+                <nav class="nav" id="navMenu">
+                    <ul><a href="#inicio">Inicio</a></ul>
+                    <ul><a href="#sobreNosotros">Sobre Nosotros</a></ul>
+                    <ul><a href="#saberMas">Saber más</a></ul>
+                    <ul><a href="#contactanos">Contáctanos</a></ul>
+                    <ul><a href="#galeria">Galeria</a></ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content" id="inicio">
+        <div id="carousel-container" class="carousel-container">
+            <div id="carousel" class="carousel">
+                <!-- Banners dinámicos -->
+            </div>
+            <button id="carousel-prev" class="carousel-btn prev">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <button id="carousel-next" class="carousel-btn next">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+            <div id="carousel-dots" class="carousel-dots">
+            </div>
+        </div>
+
+        <div class="search-container">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Buscar producto...">
+                <i data-lucide="search" class="search-icon"></i>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2 class="sidebar-title font-orbitron">Explorar</h2>
+                </div>
+                <div id="categories" class="categories-container">
+                </div>
+            </aside>
+            <section id="products" class="product-grid">
+            </section>
+        </div>
+    </main>
+
+    <!-- ============================================================
+     SECCIÓN SOBRE NOSOTROS - VERSIÓN MEJORADA
+     ============================================================ -->
+    <section class="section-block" id="sobreNosotros">
+        <div class="container">
+            <!-- Título Principal -->
+            <div class="section-header">
+                <span class="section-subtitle font-orbitron">Conócenos</span>
+                <h2 class="section-title font-orbitron">Sobre <span class="text-gradient">VirtualshopTechnology</span>
+                </h2>
+                <p class="section-description">
+                    Somos un espacio físico y digital que por más de 5 años ha inspirado y enriquecido la vida de
+                    nuestros clientes.
+                    Trabajamos con las mejores marcas del mundo para brindar una experiencia especialista omnicanal en
+                    tecnología,
+                    audio, mobiliario y accesorios.
+                </p>
+            </div>
+
+            <!-- Grid Principal: Misión, Visión, Propósito -->
+            <div class="about-grid-cards">
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <i data-lucide="target"></i>
+                    </div>
+                    <h3>Misión</h3>
+                    <p>Liderar el comercio tecnológico en Latinoamérica entregando la mejor experiencia de compra
+                        omnicanal.</p>
+                </div>
+                <div class="about-card highlight">
+                    <div class="about-card-icon">
+                        <i data-lucide="eye"></i>
+                    </div>
+                    <h3>Visión</h3>
+                    <p>Ser el ecosistema tecnológico más confiable y accesible, conectando a las personas con la
+                        innovación.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <i data-lucide="heart"></i>
+                    </div>
+                    <h3>Propósito</h3>
+                    <p>Simplificar y disfrutar más la vida a través de la tecnología.</p>
+                </div>
+            </div>
+
+            <!-- Valores -->
+            <div class="about-values">
+                <h3 class="values-title font-orbitron">Nuestros <span class="text-gradient">Valores</span></h3>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <i data-lucide="users"></i>
+                        <div>
+                            <h4>Somos UN solo equipo</h4>
+                            <p>Trabajamos en conjunto con pasión y respeto.</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <i data-lucide="zap"></i>
+                        <div>
+                            <h4>Nos movemos ágilmente</h4>
+                            <p>Innovamos y nos adaptamos a las necesidades del mercado.</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <i data-lucide="smile"></i>
+                        <div>
+                            <h4>Nos apasionamos por el cliente</h4>
+                            <p>Tu satisfacción es nuestra prioridad.</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <i data-lucide="leaf"></i>
+                        <div>
+                            <h4>Cuidamos el futuro</h4>
+                            <p>Comprometidos con la sostenibilidad y la responsabilidad social.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Datos y Estadísticas -->
+            <div class="about-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="5">0</span>
+                    <span class="stat-label">Años de experiencia</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="15000">0</span>
+                    <span class="stat-label">Clientes atendidos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="500">0</span>
+                    <span class="stat-label">Productos disponibles</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="24">0</span>
+                    <span class="stat-label">Soporte técnico 24/7</span>
+                </div>
+            </div>
+
+            <!-- Equipo / Historia -->
+            <div class="about-history">
+                <div class="history-content">
+                    <h3 class="font-orbitron">Nuestra <span class="text-gradient">Historia</span></h3>
+                    <p>
+                        <strong>VirtualshopTechnology</strong> nació en 2020 con el sueño de democratizar el acceso a la
+                        tecnología.
+                        Lo que comenzó como un pequeño emprendimiento, hoy es una plataforma líder en el mercado
+                        tecnológico.
+                    </p>
+                    <p>
+                        Contamos con más de <strong>50 colaboradores</strong> en Chile, Perú y Colombia, atendiendo cada
+                        año a miles
+                        de clientes en distintos puntos de contacto físico y digital.
+                    </p>
+                    <p>
+                        Somos parte de un ecosistema que combina retail, plataformas digitales, servicios financieros y
+                        un programa
+                        de lealtad, para brindar una experiencia única a nuestros clientes.
+                    </p>
+                    <a href="#contactanos" class="about-cta-btn">Conoce más <i data-lucide="arrow-right"></i></a>
+                </div>
+                <div class="history-image">
+                    <img src="https://mivirtualshop.com/wp-content/uploads/2021/01/Virtual-Shop-pagina-web-carrito.jpg"
+                        alt="Historia de VirtualshopTechnology">
+                    <div class="history-image-badge">
+                        <i data-lucide="award"></i>
+                        <span>+5 años de innovación</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sello de Confianza -->
+            <div class="about-trust">
+                <div class="trust-item">
+                    <i data-lucide="shield-check"></i>
+                    <h4>Productos 100% Originales</h4>
+                    <p>Garantía de autenticidad en cada compra.</p>
+                </div>
+                <div class="trust-item">
+                    <i data-lucide="truck"></i>
+                    <h4>Envíos a todo el país</h4>
+                    <p>Entrega rápida y segura en toda Latinoamérica.</p>
+                </div>
+                <div class="trust-item">
+                    <i data-lucide="headphones"></i>
+                    <h4>Soporte especializado</h4>
+                    <p>Asesoría técnica de primer nivel.</p>
+                </div>
+                <div class="trust-item">
+                    <i data-lucide="credit-card"></i>
+                    <h4>Pago 100% Seguro</h4>
+                    <p>Transacciones protegidas con la mejor tecnología.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+     SECCIÓN GALERÍA - VERSIÓN MEJORADA
+     ============================================================ -->
+    <section class="section-block" id="galeria">
+        <div class="container">
+            <!-- Encabezado de la sección -->
+            <div class="section-header">
+                <span class="section-subtitle font-orbitron">Galería</span>
+                <h2 class="section-title font-orbitron">Nuestro <span class="text-gradient">Universo Tecnológico</span>
+                </h2>
+                <p class="section-description">
+                    Explora nuestro mundo tecnológico a través de imágenes y videos que muestran nuestra pasión por la
+                    innovación.
+                </p>
+            </div>
+
+            <!-- Navegación de la galería -->
+            <div class="gallery-nav">
+                <button class="gallery-nav-btn active" data-gallery="all">Todos</button>
+                <button class="gallery-nav-btn" data-gallery="productos">Productos</button>
+                <button class="gallery-nav-btn" data-gallery="eventos">Eventos</button>
+                <button class="gallery-nav-btn" data-gallery="instalaciones">Instalaciones</button>
+            </div>
+
+            <!-- Galería de Fotos - Masonry Grid -->
+            <div class="gallery-masonry">
+                <!-- Foto 1 - Grande -->
+                <div class="gallery-item large" data-category="productos">
+                    <div class="gallery-image-wrapper">
+                        <img src="frontend/assets/galery/photo1.png" alt="Producto tecnológico">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <i data-lucide="eye"></i>
+                                <span>Ver producto</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h4>Nuevos Productos</h4>
+                        <p>Descubre nuestra última colección tecnológica</p>
+                    </div>
+                </div>
+
+                <!-- Foto 2 - Mediana -->
+                <div class="gallery-item medium" data-category="eventos">
+                    <div class="gallery-image-wrapper">
+                        <img src="frontend/assets/galery/photo2.png" alt="Evento tecnológico">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <i data-lucide="eye"></i>
+                                <span>Ver evento</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h4>Eventos Especiales</h4>
+                        <p>Nuestros lanzamientos y experiencias</p>
+                    </div>
+                </div>
+
+                <!-- Foto 3 - Pequeña -->
+                <div class="gallery-item small" data-category="instalaciones">
+                    <div class="gallery-image-wrapper">
+                        <img src="frontend/assets/galery/photo3.png" alt="Instalaciones">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <i data-lucide="eye"></i>
+                                <span>Ver instalaciones</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h4>Nuestras Instalaciones</h4>
+                        <p>Espacios diseñados para la innovación</p>
+                    </div>
+                </div>
+
+                <!-- Foto 4 - Mediana -->
+                <div class="gallery-item medium" data-category="productos">
+                    <div class="gallery-image-wrapper">
+                        <img src="frontend/assets/galery/photo4.png"
+                            alt="Productos destacados">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <i data-lucide="eye"></i>
+                                <span>Ver productos</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h4>Productos Destacados</h4>
+                        <p>Lo mejor de la tecnología moderna</p>
+                    </div>
+                </div>
+
+                <!-- Foto 5 - Pequeña -->
+                <div class="gallery-item small" data-category="eventos">
+                    <div class="gallery-image-wrapper">
+                        <img src="frontend/assets/galery/photo5.png" alt="Eventos">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <i data-lucide="eye"></i>
+                                <span>Ver eventos</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h4>Lanzamientos</h4>
+                        <p>Eventos exclusivos para clientes</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Galería de Videos -->
+            <div class="video-section">
+                <h3 class="video-title font-orbitron">Videos <span class="text-gradient">Destacados</span></h3>
+                <div class="video-grid">
+                    <!-- Video 1 - Principal -->
+                    <div class="video-item featured">
+                        <div class="video-wrapper">
+                            <video autoplay muted loop playsinline>
+                                <source src="frontend/assets/videos/publicidad.mp4" type="video/mp4">
+                                Tu navegador no soporta videos.
+                            </video>
+                            <div class="video-overlay">
+                                <i data-lucide="play-circle"></i>
+                                <span>Ver video</span>
+                            </div>
+                        </div>
+                        <div class="video-caption">
+                            <h4>Publicidad 2024</h4>
+                            <p>Descubre nuestra nueva campaña tecnológica</p>
+                        </div>
+                    </div>
+
+                    <!-- Video 2 -->
+                    <div class="video-item">
+                        <div class="video-wrapper">
+                            <video poster="https://via.placeholder.com/400x300/0a0a0a/39ff14?text=Video+2" muted
+                                playsinline>
+                                <source src="frontend/assets/videos/publicidad.mp4" type="video/mp4">
+                                Tu navegador no soporta videos.
+                            </video>
+                            <div class="video-overlay">
+                                <i data-lucide="play-circle"></i>
+                                <span>Ver video</span>
+                            </div>
+                        </div>
+                        <div class="video-caption">
+                            <h4>Innovación Tecnológica</h4>
+                            <p>Nuestros avances en tecnología</p>
+                        </div>
+                    </div>
+
+                    <!-- Video 3 -->
+                    <div class="video-item">
+                        <div class="video-wrapper">
+                            <video poster="https://via.placeholder.com/400x300/0a0a0a/39ff14?text=Video+3" muted
+                                playsinline>
+                                <source src="frontend/assets/videos/publicidad.mp4" type="video/mp4">
+                                Tu navegador no soporta videos.
+                            </video>
+                            <div class="video-overlay">
+                                <i data-lucide="play-circle"></i>
+                                <span>Ver video</span>
+                            </div>
+                        </div>
+                        <div class="video-caption">
+                            <h4>Experiencia Cliente</h4>
+                            <p>Testimonios y experiencias reales</p>
+                        </div>
+                    </div>
+
+                    <!-- Video 4 -->
+                    <div class="video-item">
+                        <div class="video-wrapper">
+                            <video poster="https://via.placeholder.com/400x300/0a0a0a/39ff14?text=Video+4" muted
+                                playsinline>
+                                <source src="frontend/assets/videos/publicidad.mp4" type="video/mp4">
+                                Tu navegador no soporta videos.
+                            </video>
+                            <div class="video-overlay">
+                                <i data-lucide="play-circle"></i>
+                                <span>Ver video</span>
+                            </div>
+                        </div>
+                        <div class="video-caption">
+                            <h4>Detrás de Cámaras</h4>
+                            <p>El proceso creativo de Virtualshop</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-lightbox" id="galleryLightbox">
+                <div class="lightbox-content">
+                    <button class="lightbox-close" id="lightboxClose">&times;</button>
+                    <div class="lightbox-image-container">
+                        <img src="" alt="Lightbox" id="lightboxImage">
+                    </div>
+                    <div class="lightbox-caption" id="lightboxCaption"></div>
+                    <div class="lightbox-nav">
+                        <button class="lightbox-prev" id="lightboxPrev">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <button class="lightbox-next" id="lightboxNext">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="gallery-cta">
+                <p>¿Quieres ver más? Síguenos en nuestras redes sociales para contenido exclusivo.</p>
+                <div class="gallery-social-links">
+                    <a href="#" class="gallery-social-link">
+                        <i data-lucide="instagram"></i>
+                        Instagram
+                    </a>
+                    <a href="#" class="gallery-social-link">
+                        <i data-lucide="youtube"></i>
+                        YouTube
+                    </a>
+                    <a href="#" class="gallery-social-link">
+                        <i data-lucide="facebook"></i>
+                        Facebook
+                    </a>
+                    <a href="#" class="gallery-social-link">
+                        <i data-lucide="tiktok"></i>
+                        TikTok
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block" id="saberMas">
+        <div class="container">
+            <!-- Encabezado de la sección -->
+            <div class="section-header">
+                <span class="section-subtitle font-orbitron">Comparativa</span>
+                <h2 class="section-title font-orbitron">Encuentra el <span class="text-gradient">Producto Ideal</span>
+                </h2>
+                <p class="section-description">
+                    Compara las especificaciones técnicas de nuestros productos más populares y elige el que mejor se
+                    adapte a tus necesidades.
+                </p>
+            </div>
+
+            <!-- Filtros rápidos -->
+            <div class="compare-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="laptop">Laptops</button>
+                <button class="filter-btn" data-filter="tablet">Tablets</button>
+                <button class="filter-btn" data-filter="smartphone">Smartphones</button>
+                <button class="filter-btn" data-filter="monitor">Monitores</button>
+            </div>
+
+            <!-- Tabla de Comparativa -->
+            <div class="compare-table-wrapper">
+                <div class="compare-table-scroll">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th class="sticky-col">Producto</th>
+                                <th>Categoría</th>
+                                <th>Procesador</th>
+                                <th>RAM</th>
+                                <th>Almacenamiento</th>
+                                <th>Pantalla</th>
+                                <th>Batería</th>
+                                <th>Precio</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Laptop Pro -->
+                            <tr data-category="laptop">
+                                <td class="sticky-col product-name">
+                                    <img src="https://via.placeholder.com/50x50/0a0a0a/39ff14?text=LP" alt="Laptop Pro">
+                                    <div>
+                                        <strong>Laptop Pro</strong>
+                                        <span class="product-badge top">Top Ventas</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-tag laptop">Laptop</span></td>
+                                <td>Intel i7-12700H</td>
+                                <td>16 GB DDR5</td>
+                                <td>512 GB SSD NVMe</td>
+                                <td>15.6" 4K OLED</td>
+                                <td>8 horas</td>
+                                <td class="product-price">$1,299.00</td>
+                                <td>
+                                    <button class="compare-add-btn" data-id="1">
+                                        <i data-lucide="shopping-cart"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Laptop Slim -->
+                            <tr data-category="laptop">
+                                <td class="sticky-col product-name">
+                                    <img src="https://via.placeholder.com/50x50/0a0a0a/39ff14?text=LS"
+                                        alt="Laptop Slim">
+                                    <div>
+                                        <strong>Laptop Slim</strong>
+                                        <span class="product-badge offer">Oferta</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-tag laptop">Laptop</span></td>
+                                <td>Intel i5-1240P</td>
+                                <td>8 GB DDR4</td>
+                                <td>256 GB SSD NVMe</td>
+                                <td>14" FHD IPS</td>
+                                <td>10 horas</td>
+                                <td class="product-price"><span class="old-price">$1,099.00</span> $899.00</td>
+                                <td>
+                                    <button class="compare-add-btn" data-id="2">
+                                        <i data-lucide="shopping-cart"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Tablet Pro -->
+                            <tr data-category="tablet">
+                                <td class="sticky-col product-name">
+                                    <img src="https://via.placeholder.com/50x50/0a0a0a/39ff14?text=TP" alt="Tablet Pro">
+                                    <div>
+                                        <strong>Tablet Pro</strong>
+                                        <span class="product-badge new">Nuevo</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-tag tablet">Tablet</span></td>
+                                <td>Apple M2</td>
+                                <td>8 GB</td>
+                                <td>128 GB</td>
+                                <td>12.9" Liquid Retina</td>
+                                <td>12 horas</td>
+                                <td class="product-price">$799.00</td>
+                                <td>
+                                    <button class="compare-add-btn" data-id="3">
+                                        <i data-lucide="shopping-cart"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Smartphone Ultra -->
+                            <tr data-category="smartphone">
+                                <td class="sticky-col product-name">
+                                    <img src="https://via.placeholder.com/50x50/0a0a0a/39ff14?text=SU"
+                                        alt="Smartphone Ultra">
+                                    <div>
+                                        <strong>Smartphone Ultra</strong>
+                                        <span class="product-badge top">Top Ventas</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-tag smartphone">Smartphone</span></td>
+                                <td>Snapdragon 8 Gen 2</td>
+                                <td>12 GB</td>
+                                <td>256 GB</td>
+                                <td>6.8" AMOLED 120Hz</td>
+                                <td>5000 mAh</td>
+                                <td class="product-price">$999.00</td>
+                                <td>
+                                    <button class="compare-add-btn" data-id="4">
+                                        <i data-lucide="shopping-cart"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Monitor Gaming -->
+                            <tr data-category="monitor">
+                                <td class="sticky-col product-name">
+                                    <img src="https://via.placeholder.com/50x50/0a0a0a/39ff14?text=MG"
+                                        alt="Monitor Gaming">
+                                    <div>
+                                        <strong>Monitor Gaming</strong>
+                                        <span class="product-badge offer">Oferta</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-tag monitor">Monitor</span></td>
+                                <td>N/A</td>
+                                <td>N/A</td>
+                                <td>N/A</td>
+                                <td>27" QHD 165Hz</td>
+                                <td>N/A</td>
+                                <td class="product-price"><span class="old-price">$599.00</span> $449.00</td>
+                                <td>
+                                    <button class="compare-add-btn" data-id="5">
+                                        <i data-lucide="shopping-cart"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Smartwatch -->
+                            <tr data-category="smartphone">
+                                <td class="sticky-col product-name">
+                                    <img src="https://via.placeholder.com/50x50/0a0a0a/39ff14?text=SW" alt="Smartwatch">
+                                    <div>
+                                        <strong>Smartwatch Pro</strong>
+                                        <span class="product-badge new">Nuevo</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-tag smartphone">Smartwatch</span></td>
+                                <td>Apple S9</td>
+                                <td>1 GB</td>
+                                <td>32 GB</td>
+                                <td>1.9" OLED</td>
+                                <td>18 horas</td>
+                                <td class="product-price">$399.00</td>
+                                <td>
+                                    <button class="compare-add-btn" data-id="6">
+                                        <i data-lucide="shopping-cart"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Audio Premium -->
+                            <tr data-category="audio">
+                                <td class="sticky-col product-name">
+                                    <img src="https://via.placeholder.com/50x50/0a0a0a/39ff14?text=AP"
+                                        alt="Audio Premium">
+                                    <div>
+                                        <strong>Audio Premium</strong>
+                                        <span class="product-badge top">Top Ventas</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-tag audio">Audio</span></td>
+                                <td>N/A</td>
+                                <td>N/A</td>
+                                <td>N/A</td>
+                                <td>N/A</td>
+                                <td>40 horas</td>
+                                <td class="product-price">$249.00</td>
+                                <td>
+                                    <button class="compare-add-btn" data-id="7">
+                                        <i data-lucide="shopping-cart"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Leyenda y características -->
+            <div class="compare-legend">
+                <div class="legend-item">
+                    <span class="legend-badge top"></span>
+                    <span>Top Ventas</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-badge new"></span>
+                    <span>Nuevo Producto</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-badge offer"></span>
+                    <span>En Oferta</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-badge soon"></span>
+                    <span>Próximamente</span>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="compare-cta">
+                <p>¿No encuentras lo que buscas? <strong>Contáctanos</strong> y te ayudamos a encontrar el producto
+                    perfecto.</p>
+                <a href="#contactanos" class="compare-cta-btn">
+                    <i data-lucide="message-circle"></i>
+                    Hablar con un asesor
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block" id="contactanos">
+        <div class="container">
+            <!-- Encabezado de la sección -->
+            <div class="section-header">
+                <span class="section-subtitle font-orbitron">Contacto</span>
+                <h2 class="section-title font-orbitron">Estamos aquí para <span class="text-gradient">Ayudarte</span>
+                </h2>
+                <p class="section-description">
+                    ¿Tienes dudas, sugerencias o necesitas asistencia? Contáctanos a través de cualquiera de nuestros
+                    canales y te responderemos a la brevedad.
+                </p>
+            </div>
+
+            <!-- Grid de Contacto -->
+            <div class="contact-grid">
+                <!-- Información de contacto -->
+                <div class="contact-info-card">
+                    <h3 class="contact-info-title font-orbitron">Información de <span
+                            class="text-gradient">Contacto</span></h3>
+
+                    <div class="contact-info-items">
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+                            <div>
+                                <h4>Dirección</h4>
+                                <p>Av. Tecnológica 1234,<br>Santiago, Chile</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i data-lucide="phone"></i>
+                            </div>
+                            <div>
+                                <h4>Teléfono</h4>
+                                <p>+56 2 1234 5678</p>
+                                <p class="contact-small">Lun-Vie: 9:00 - 20:00</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i data-lucide="mail"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>contacto@virtualshop.com</p>
+                                <p class="contact-small">Respondemos en 24h</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i data-lucide="clock"></i>
+                            </div>
+                            <div>
+                                <h4>Horario de Atención</h4>
+                                <p>Lun-Vie: 9:00 - 20:00</p>
+                                <p>Sáb: 10:00 - 18:00</p>
+                                <p class="contact-small">Dom: Cerrado</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Redes Sociales -->
+                    <div class="contact-social">
+                        <h4>Síguenos en redes</h4>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Facebook">
+                                <i data-lucide="facebook"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Instagram">
+                                <i data-lucide="instagram"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Twitter">
+                                <i data-lucide="twitter"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube">
+                                <i data-lucide="youtube"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="TikTok">
+                                <i data-lucide="music"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de contacto -->
+                <div class="contact-form-card">
+                    <h3 class="contact-form-title font-orbitron">Envíanos un <span class="text-gradient">Mensaje</span>
+                    </h3>
+                    <form id="contactForm" class="contact-form-modern">
+                        <div class="form-row-modern">
+                            <div class="form-group-modern">
+                                <label for="contactName">
+                                    <i data-lucide="user"></i>
+                                    Nombre completo
+                                </label>
+                                <input type="text" id="contactName" placeholder="Tu nombre completo" required>
+                            </div>
+                            <div class="form-group-modern">
+                                <label for="contactEmail">
+                                    <i data-lucide="mail"></i>
+                                    Correo electrónico
+                                </label>
+                                <input type="email" id="contactEmail" placeholder="tu@email.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group-modern">
+                            <label for="contactSubject">
+                                <i data-lucide="tag"></i>
+                                Asunto
+                            </label>
+                            <select id="contactSubject" required>
+                                <option value="">Selecciona un asunto</option>
+                                <option value="consulta">Consulta general</option>
+                                <option value="compra">Consulta sobre compra</option>
+                                <option value="envio">Seguimiento de envío</option>
+                                <option value="devolucion">Devolución o cambio</option>
+                                <option value="garantia">Garantía</option>
+                                <option value="sugerencia">Sugerencia</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group-modern">
+                            <label for="contactMessage">
+                                <i data-lucide="message-square"></i>
+                                Mensaje
+                            </label>
+                            <textarea id="contactMessage" rows="5" placeholder="Escribe tu mensaje aquí..."
+                                required></textarea>
+                            <span class="char-counter">0 / 500 caracteres</span>
+                        </div>
+
+                        <div class="form-group-modern checkbox">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="contactTerms" required>
+                                <span class="checkmark"></span>
+                                Acepto la <a href="#politica" class="text-link">política de privacidad</a> y el <a
+                                    href="#terminos" class="text-link">tratamiento de datos</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="contact-submit-btn">
+                            <i data-lucide="send"></i>
+                            Enviar mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Mapa / Ubicación -->
+            <div class="contact-map">
+                <h3 class="map-title font-orbitron">Nuestra <span class="text-gradient">Ubicación</span></h3>
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.123456789012!2d-70.648269!3d-33.456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662c00000000000%3A0x0000000000000000!2sSantiago%2C%20Chile!5e0!3m2!1ses!2scl!4v1234567890123"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- FAQ Rápido -->
+            <div class="contact-faq">
+                <h3 class="faq-title font-orbitron">Preguntas <span class="text-gradient">Frecuentes</span></h3>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <details>
+                            <summary>¿Cuánto tiempo tardan en responder?</summary>
+                            <p>Respondemos todos los mensajes en un plazo máximo de 24 horas hábiles.</p>
+                        </details>
+                    </div>
+                    <div class="faq-item">
+                        <details>
+                            <summary>¿Realizan envíos a todo el país?</summary>
+                            <p>Sí, realizamos envíos a todas las regiones de Chile con delivery express y seguimiento en
+                                tiempo real.</p>
+                        </details>
+                    </div>
+                    <div class="faq-item">
+                        <details>
+                            <summary>¿Cómo puedo hacer un seguimiento de mi pedido?</summary>
+                            <p>Recibirás un link de seguimiento en tu correo cuando tu pedido sea despachado.</p>
+                        </details>
+                    </div>
+                    <div class="faq-item">
+                        <details>
+                            <summary>¿Qué métodos de pago aceptan?</summary>
+                            <p>Aceptamos tarjetas de crédito/débito, transferencia bancaria y pagos con QR.</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <div id="authModal" class="auth-modal-overlay">
+        <div class="auth-modal-content">
+            <div <!-- Cerrar -->
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+
+                <!-- Brand -->
+                <div class="modal-brand">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231a2538' rx='20'/%3E%3Cpath d='M30 30h40v8H30zm0 16h40v8H30zm0 16h28v8H30z' fill='%235d8aff'/%3E%3C/svg%3E"
+                        alt="Virtualshop" />
+                    <span>Virtualshop</span>
+                </div>
+
+                <!-- Tabs -->
+                <div class="auth-tabs" id="authTabs">
+                    <button class="auth-tab active" data-tab="login">Iniciar Sesión</button>
+                    <button class="auth-tab" data-tab="register">Registrarse</button>
+                </div>
+
+                <!-- FORM LOGIN -->
+                <form id="loginForm" class="auth-form active">
+                    <div class="form-group">
+                        <label for="loginEmail">Correo electrónico</label>
+                        <input type="email" id="loginEmail" placeholder="tu@email.com" value="admin@shop.com" />
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" value="admin123" />
+                    </div>
+
+                    <div id="loginError" class="auth-error">Credenciales incorrectas. Intenta de nuevo.</div>
+
+                    <button type="submit" class="btn-auth"><i class="fas fa-arrow-right-to-bracket"
+                            style="margin-right: 10px;"></i>Ingresar</button>
+
+                    <div class="auth-footer">
+                        ¿No tienes cuenta? <a id="switchToRegister">Regístrate</a>
+                    </div>
+                </form>
+
+                <!-- FORM REGISTER -->
+                <form id="registerForm" class="auth-form">
+                    <div class="register-form-grid">
+                        <div class="form-group">
+                            <label for="regNombres">Nombres</label>
+                            <input type="text" id="regNombres" placeholder="Juan" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="regApellidos">Apellidos</label>
+                            <input type="text" id="regApellidos" placeholder="Pérez" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="regDni">DNI</label>
+                            <input type="text" id="regDni" placeholder="12345678" maxlength="8" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="regEdad">Edad</label>
+                            <input type="number" id="regEdad" placeholder="18" min="18" max="120" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="regCelular">Celular</label>
+                            <input type="tel" id="regCelular" placeholder="987654321" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Correo electrónico</label>
+                            <input type="email" id="regEmail" placeholder="tu@email.com" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Contraseña</label>
+                            <input type="password" id="regPassword" placeholder="Mínimo 6 caracteres" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="regConfirmPassword">Confirmar contraseña</label>
+                            <input type="password" id="regConfirmPassword" placeholder="Repite tu contraseña"
+                                required />
+                        </div>
+                        <div class="form-group">
+                            <label for="regDepartamento">Departamento</label>
+                            <select id="regDepartamento" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="regProvincia">Provincia</label>
+                            <select id="regProvincia" disabled required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="regDistrito">Distrito</label>
+                            <select id="regDistrito" disabled required></select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="regDireccion">Dirección</label>
+                            <input type="text" id="regDireccion" placeholder="Av. Principal 123" required />
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="regReferencia">Referencia</label>
+                            <input type="text" id="regReferencia" placeholder="Frente al parque, casa azul" />
+                        </div>
+                    </div>
+
+                    <div id="registerError" class="auth-error">Completa todos los campos correctamente.</div>
+
+                    <button type="submit" class="btn-auth"><i class="fas fa-user-plus"
+                            style="margin-right: 10px;"></i>Crear
+                        cuenta</button>
+
+                    <div class="auth-footer">
+                        ¿Ya tienes cuenta? <a id="switchToLogin">Inicia sesión</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <img src="frontend/assets/logo.png" alt="VirtualshopTechnology" class="footer-logo-img">
+                        <span class="footer-logo-text font-orbitron">VirtualshopTechnology</span>
+                    </div>
+                    <p class="footer-description">
+                        Tienda de tecnología líder en el mercado, ofreciendo los mejores productos electrónicos con la
+                        más alta calidad y servicio excepcional.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram" class="social-link"><i
+                                class="fa-brands fa-square-instagram"></i></a>
+                        <a href="#" aria-label="Twitter" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="LinkedIn" class="social-link"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-title font-orbitron">Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#sobreNosotros">Sobre Nosotros</a></li>
+                        <li><a href="#saberMas">Productos</a></li>
+                        <li><a href="#contactanos">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-title font-orbitron">Categorías</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Laptops</a></li>
+                        <li><a href="#">Smartphones</a></li>
+                        <li><a href="#">Tablets</a></li>
+                        <li><a href="#">Accesorios</a></li>
+                        <li><a href="#">Audio</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-title font-orbitron">Contacto</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <i data-lucide="map-pin"></i>
+                            <span>Av. Tecnología 123, Ciudad Digital</span>
+                        </li>
+                        <li>
+                            <i data-lucide="phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li>
+                            <i data-lucide="mail"></i>
+                            <span>info@virtualshoptechnology.com</span>
+                        </li>
+                        <li>
+                            <i data-lucide="clock"></i>
+                            <span>Lun - Vie: 9:00 - 18:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; <span id="year"></span> VirtualshopTechnology. Todos los derechos reservados.
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Política de Privacidad</a>
+                    <span class="footer-separator">|</span>
+                    <a href="#">Términos y Condiciones</a>
+                    <span class="footer-separator">|</span>
+                    <a href="#">Política de Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cartModal" class="cart-modal-overlay hidden">
+        <div class="cart-modal-content">
+            <div id="cartModalContent" class="modal-content">
+                <h2 class="modal-title font-orbitron">Carrito</h2>
+                <div id="cartItems" class="modal-body">
+                </div>
+                <div class="modal-total">
+                    Total: <span id="cartTotal" class="total-amount">$0.00</span>
+                </div>
+                <div class="modal-actions">
+                    <button id="closeCartBtn" class="btn btn-secondary">Seguir Comprando</button>
+                    <button id="checkoutBtn" class="btn btn-primary">Pagar</button>
+                </div>
+                <button id="closeCartIconBtn" class="modal-close-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal de Pago -->
+    <div id="paymentModal" class="payment-modal-overlay hidden">
+        <div class="payment-modal-content">
+            <div class="modal-content payment-modal-content">
+                <div class="modal-header">
+                    <div class="secure-payment-header">
+                        <i data-lucide="lock"></i>
+                        <span>Pago Seguro</span>
+                    </div>
+                    <button id="closePaymentModalBtn" class="close-btn">&times;</button>
+                </div>
+
+                <div class="payment-main-content">
+                    <!-- Columna Izquierda: Resumen de Compra -->
+                    <div class="payment-details-column">
+                        <h3 class="payment-summary-title font-orbitron">Resumen de Compra</h3>
+                        <div class="payment-summary-shop">
+                            <img src="frontend/assets/VirtualshopTechnology.jpeg" alt="Logo" class="payment-shop-logo">
+                            <span class="payment-shop-name">VirtualshopTechnology</span>
+                        </div>
+                        <div class="payment-summary-total">
+                            <span>Total a Pagar</span>
+                            <span id="paymentTotal" class="payment-total-amount"></span>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Métodos de Pago -->
+                    <div class="payment-methods-column">
+                        <div class="payment-tabs">
+                            <button class="payment-tab-btn active" data-payment-method="qr">Pagar con QR</button>
+                            <button class="payment-tab-btn" data-payment-method="card">Pagar con Tarjeta</button>
+                        </div>
+                        <div class="payment-panel-container">
+                            <!-- Panel de Pago con QR -->
+                            <div id="qrPaymentPanel" class="payment-panel active">
+                                <p>Escanea el código para completar tu pago.</p>
+                                <div id="qrCodeContainer" class="qr-container"></div>
+                            </div>
+                            <!-- Panel de Pago con Tarjeta -->
+                            <div id="cardPaymentPanel" class="payment-panel">
+                                <form id="paymentForm" onsubmit="return false;">
+                                    <div class="form-group"><label for="cardNumber">Número de Tarjeta</label><input
+                                            type="text" id="cardNumber" placeholder="4920 1234 5678 9123" required
+                                            maxlength="19"></div>
+                                    <div class="form-group"><label for="cardName">Nombre en la Tarjeta</label><input
+                                            type="text" id="cardName" placeholder="JOHN DOE" required></div>
+                                    <div class="form-row">
+                                        <div class="form-group"><label for="cardExpiry">Expiración</label><input
+                                                type="text" id="cardExpiry" placeholder="MM/AA" required maxlength="5">
+                                        </div>
+                                        <div class="form-group"><label for="cardCvv">CVV</label><input type="text"
+                                                id="cardCvv" placeholder="123" required maxlength="4"></div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <button id="confirmPaymentBtn" class="checkout-btn">Pagar Ahora</button>
+                        <button id="cancelPaymentBtn" class="btn-secondary">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="notification-container" class="notification-container"></div>
+
+
+    <!-- Font Awesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script type="module" src="frontend/js/app.js"></script>
+    <script type="module" src="frontend/js/login-register.js"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
